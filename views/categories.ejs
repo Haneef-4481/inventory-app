@@ -1,0 +1,16 @@
+<html>
+    <body>
+        <header>
+            <h2 class="header-left">Categories</h2>
+        </header>
+        <div class="category-grid">
+            <% for(const category of data){ %>
+                <div class="category-card">
+                    <div class="category-name"><%=category.category%></div>
+                    <div class="category-description"><%=category.description%></div>
+                    <div class="category-date"><%=new Date(category.date).toDateString()%></div>
+                </div>
+            <%}%>
+        </div>
+    </body>
+</html>

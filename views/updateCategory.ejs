@@ -1,0 +1,24 @@
+<html>
+  <body>
+    <form action="<%=data.category_id%>" method="post">
+      <ul class="fields">
+        <li>
+          <label for="category">Category: </label
+          ><input type="text" id="category" name="category" value="<%=data.category%>" required />
+        </li>
+        <li>
+          <label for="description">Description:</label
+          ><input type="text" id="description" name="description" value="<%=data.description%>"/>
+        </li>
+      </ul>
+      <ul class="errors">
+          <% if(locals.errors) {%>
+            <% for (const error of errors) { %>
+                <li><%=error.msg%></li>
+            <% } %>
+              <% } %>
+      </ul>
+      <button>Submit</button>
+    </form>
+  </body>
+</html>

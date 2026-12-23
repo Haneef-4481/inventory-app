@@ -1,0 +1,12 @@
+<html>
+    <body>
+        <% for (const category in products) { %>
+            <div class="category">
+                <p><%=category%></p>
+                <%for (const product of products[category]) { %>
+                    <%- include("product", {product}) %>
+                <% } %>
+            </div>
+        <% } %>
+    </body>
+</html>

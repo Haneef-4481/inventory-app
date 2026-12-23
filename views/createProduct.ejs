@@ -1,0 +1,39 @@
+<html>
+    <head>
+        <script defer src="/index.js"></script>
+    </head>
+    <body>
+    <div class="form-container">
+        <form action="/products/create" method="POST">
+            <ul>
+                <li><label for="name">Name:</label><input type="text" name="name" id="name" required></li>
+                <li><label for="description">Description:</label><input type="text" name="description" id="description"></li>
+                <li><label for="productCode">Product code:</label><input type="text" name="productCode" id="productCode" required></li>
+                <li><label for="price">Price:</label><input type="text" name="price" id="price" required></li>
+                <li><label for="quantity">Quantity:</label><input type="text" name="quantity" id="quantity" required></li>
+                <li>
+                    <div class="drop-down">
+                    <input type="text" name="categoryId" class="drop-down-input" hidden>
+                        <div class="drop-down-top">Category</div>
+                        <div class="drop-down-bottom">
+                            <% for (const category of categories) {%>
+                                <div data-category-id="<%=category.category_id%>" class="option"><%=category.category%></div>
+                            <% } %>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+            <%if (locals.errors) {%>
+            <div class="errors">
+                <ul>
+                <% for (const error of errors){ %>
+                    <li><%=error.msg%></li>
+                <% } %>
+                </ul>
+
+            </div>
+            <% } %> 
+            <button>Submit</button>
+        </form>
+    </div>
+</body></html>
