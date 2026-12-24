@@ -3,7 +3,7 @@ import { Client } from "pg";
 const query = `
 CREATE TABLE IF NOT EXISTS categories (
 category_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-name VARCHAR(30) NOT NULL,
+category VARCHAR(30) NOT NULL,
 description VARCHAR(50),
 date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
@@ -20,7 +20,7 @@ date TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
 last_updated TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
 );
 
-INSERT INTO categories (name, description)
+INSERT INTO categories (category, description)
 VALUES
 ('Electronics', 'Electronic devices and accessories'),
 ('Clothing', 'Clothing and apparel'),
@@ -70,7 +70,7 @@ p.description,
 p.product_code,
 p.price,
 p.quantity,
-(SELECT category_id from categories WHERE categories.name=p.category_name)
+(SELECT category_id from categories WHERE categories.category=p.category_name)
 FROM prods AS p;
 `;
 

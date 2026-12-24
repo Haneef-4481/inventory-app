@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { body, validationResult, matchedData } from "express-validator";
 import pool from "../db/pool.js";
+import {resourceNotFoundError, invalidOpError, serverError, badRequestError} from "../errors.js";
 
 const productRoute = new Router();
 
@@ -51,9 +52,13 @@ productRoute.get("/create", async (req, res) => {
 productRoute.post("/create", productValidatorArray, async (req, res) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
-    res.render("createProduct", { categories: rows, errors: errors.array() });
+    const categories = (await pool.query(
+    "SELECT category_id, category FROM categories",
+  )).rows;
+    res.render("createProduct", { categories, errors: errors.array() });
     return;
   }
+  try {
   const data = matchedData(req);
   await pool.query(
     "INSERT INTO products (name, description, product_code, price, quantity, category_id) VALUES ($1, $2, $3, $4, $5, $6)",
@@ -66,7 +71,23 @@ productRoute.post("/create", productValidatorArray, async (req, res) => {
       data.categoryId,
     ],
   );
-  res.redirect("/products");
+  res.redirect("/products"); }
+  catch (error) {
+    switch (error.code){
+      case "23505":
+        throw new invalidOpError("product code already used");
+      case "23503":
+        throw new badRequestError("Invalid category id included");
+      case "23514":
+      case "23502":
+      case "22P02":
+      case "22003":
+        throw new badRequestError("Invalid data");
+      default:
+        throw new serverError("Please try again later");
+
+    }
+  }
 });
 
 productRoute.get("/update/:pid", async (req, res) => {
@@ -90,6 +111,7 @@ productRoute.post("/update/:pid", productValidatorArray, async (req, res) => {
     res.render("updateProduct", { errors: errors.array(), ...data });
     return;
   }
+  try {
   const data = matchedData(req);
   await pool.query(
     "UPDATE products SET name=$1, description=$2, product_code=$3, price=$4, quantity=$5, category_id=$6, last_updated=CURRENT_TIMESTAMP WHERE product_id=$7",
@@ -103,7 +125,22 @@ productRoute.post("/update/:pid", productValidatorArray, async (req, res) => {
       req.params.pid,
     ],
   );
-  res.redirect("/products");
+  res.redirect("/products"); }
+  catch (error){
+    switch (error.code) {
+      case "23505":
+        throw new invalidOpError("Product code already used");
+      case "23503":
+        throw new badRequestError("Invalid category id included");
+      case "23514":
+      case "23502":
+      case "22P02":
+      case "22003":
+        throw new badRequestError("Invalid data");
+      default:
+        throw new serverError("Please try again");
+    }
+  }
 });
 
 productRoute.get("/:pid", async (req, res) => {
@@ -111,8 +148,29 @@ productRoute.get("/:pid", async (req, res) => {
     "SELECT * FROM products WHERE product_id=$1",
     [req.params.pid],
   );
+  if (rows.length){
   res.render("product", { product: rows[0] });
+  } else {
+    throw new resourceNotFoundError("No such product in the inventory");
+  }
 });
+
+productRoute.use(async (err, req, res, next) => {
+  if (err.statusCode === 404){
+    res.render("resourceNotFound", {message: err.getMessage()});
+  }
+  if (req.path.startsWith("/create")){
+    const categories = (await pool.query(
+      "SELECT category_id, category FROM categories",
+    )).rows;
+    res.status(err.statusCode).render("createProduct", { categories, errors:[ {msg: err.getMessage()}]});
+    return;
+  }
+  else if (req.path.startsWith("/update")){
+  const pid = req.path.split("/")[2];
+  const data = await getProductObject(pid);
+  res.status(err.statusCode).render("updateProduct", { errors: [{msg: err.getMessage()}], ...data });
+}});
 
 async function getProductObject(id) {
   const data = await pool.query(
