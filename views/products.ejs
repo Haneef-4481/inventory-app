@@ -1,12 +1,54 @@
 <html>
+        <head>
+        <link rel="stylesheet" href="/styles.css">
+        <script defer src="/index.js"></script>
+    </head>
     <body>
-        <% for (const category in products) { %>
-            <div class="category">
-                <p><%=category%></p>
-                <%for (const product of products[category]) { %>
-                    <%- include("product", {product}) %>
-                <% } %>
+        <header>
+            <h2 class="header-left">Products</h2>
+            <div class="header-right">
+                <nav>
+                <a class="form-link" href="/">
+                Home
+                </a>
+                <a class="form-link" href="/products/create">
+                    + create product
+                </a>
+            </nav>
             </div>
-        <% } %>
+        </header>
+        <main class="product-grid">
+            <% for (const category in products) { %>
+                <div class="category">
+                    <h3><%=category%></h3>
+                    <table>
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Description</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Product code</th>
+                            <th>Date Added</th>
+                            <th>Last updated</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    <%for (const product of products[category]) { %>
+                        <tr data-id=<%=product.product_id%>>
+                        <th><%= product.name %></th>
+                        <td><%= product.description %></td>
+                        <td><%= product.price %></td>
+                        <td><%= product.quantity %></td>
+                        <td><%= product.product_code %></td>
+                        <td><%= new Date(product.date).toDateString() %></td>
+                        <td><%= new Date(product.last_updated).toDateString() %></td>
+                        </tr>
+                    <% } %>
+                    </tbody>
+                    </table>
+                </div>
+            <% } %>
+            </main>
     </body>
 </html>

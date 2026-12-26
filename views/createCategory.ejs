@@ -1,24 +1,29 @@
 <html>
+    <head>
+        <link rel="stylesheet" href="/styles.css">
+    </head>
   <body>
-    <form action="" method="POST">
-      <ul class="fields">
-        <li>
-          <label for="category">Category: </label
-          ><input type="text" id="category" name="category" required />
-        </li>
-        <li>
-          <label for="description">Description:</label
-          ><input type="text" id="description" name="description" />
-        </li>
-      </ul>
-      <ul class="errors">
-          <% if(locals.errors) {%>
-            <% for (const error of errors) { %>
-                <li><%=error.msg%></li>
-            <% } %>
+    <div class="form-container">
+      <form action="" method="POST">
+        <ul class="fields">
+          <li>
+            <label for="category">Category: </label
+            ><input type="text" id="category" name="category" required />
+          </li>
+          <li>
+            <label for="description">Description:</label
+            ><input type="text" id="description" name="description" />
+          </li>
+        </ul>
+        <ul class="errors">
+            <% if(locals.errors) {%>
+              <% for (const error of errors) { %>
+                  <li><%=error.msg%></li>
               <% } %>
-      </ul>
-      <button>Submit</button>
-    </form>
+                <% } %>
+        </ul>
+        <button>Submit</button>
+      </form>
+    </div>
   </body>
 </html>

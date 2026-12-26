@@ -1,11 +1,26 @@
 <html>
+  <head>
+    <link rel="stylesheet" href="/styles.css" >
+  </head>
   <body>
-    <h3>Name: <%= product.name %></h3>
-    <p>Description: <%= product.description %></p>
-    <p>Price: <%= product.price %></p>
-    <p>Qunatity: <%= product.quantity %></p>
-    <p>Product code: <%= product.product_code %></p>
-    <p>Date added:<%= new Date(product.date).toDateString() %></p>
-    <p>Last updated: <%= new Date(product.last_updated).toDateString() %></p>
+    <header>
+      <h2 class="header-left"><%= product.name %></h2>
+      <div class="header-right">
+        <nav>
+          <a href="/">Home</a>
+          <a href="/products">Products</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+    <div class="product">
+      <p>Description: <%= product.description %></p>
+      <p>Price: <%= product.price %></p>
+      <p>Qunatity: <%= product.quantity %></p>
+      <p>Product code: <%= product.product_code %></p>
+      <p>Date added:<%= new Date(product.date).toDateString() %></p>
+      <p>Last updated: <%= new Date(product.last_updated).toDateString() %></p>
+    </div>
+  </main>
   </body>
 </html>

@@ -1,16 +1,42 @@
 <html>
+    <head>
+        <link rel="stylesheet" href="styles.css">
+    </head>
     <body>
         <header>
             <h2 class="header-left">Categories</h2>
+            <div class="header-right">
+                <nav>
+                 <a class="form-link" href="/">
+                Home
+                </a>
+                <a class="form-link" href="/categories/create">
+                    + Add category
+                </a>
+            </nav>
+            </div>
         </header>
-        <div class="category-grid">
+        <main>
+        <div class="table-container">
+        <table class="card-grid">
+            <thead>
+                <tr>
+                    <th>Category</th>
+                    <th>Description</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
             <% for(const category of data){ %>
-                <div class="category-card">
-                    <div class="category-name"><%=category.category%></div>
-                    <div class="category-description"><%=category.description%></div>
-                    <div class="category-date"><%=new Date(category.date).toDateString()%></div>
-                </div>
+                <tr>
+                    <td ><%=category.category%></td>
+                    <td ><%=category.description%></td>
+                    <td ><%=new Date(category.date).toDateString()%></td>
+                </tr>
             <%}%>
-        </div>
+            </tbody>
+        </table>
+    </div>
+</main>
     </body>
 </html>

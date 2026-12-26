@@ -1,6 +1,7 @@
 <html>
     <head>
         <script defer src="/index.js"></script>
+        <link rel="stylesheet" href="/styles.css">
     </head>
     <body>
     <div class="form-container">
@@ -12,9 +13,10 @@
                 <li><label for="price">Price:</label><input type="text" name="price" id="price" required></li>
                 <li><label for="quantity">Quantity:</label><input type="text" name="quantity" id="quantity" required></li>
                 <li>
+                    <label>Category:</label>
                     <div class="drop-down">
                     <input type="text" name="categoryId" class="drop-down-input" hidden>
-                        <div class="drop-down-top">Category</div>
+                        <div class="drop-down-top option"><%= categories[0].category %></div>
                         <div class="drop-down-bottom">
                             <% for (const category of categories) {%>
                                 <div data-category-id="<%=category.category_id%>" class="option"><%=category.category%></div>
